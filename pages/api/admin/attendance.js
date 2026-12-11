@@ -1,6 +1,6 @@
 import { supabase, supabaseAdmin } from '../../../lib/supabase';
 
-const CURRENT_CYCLE = 2;
+const CURRENT_CYCLE = 4;
 
 function parseCookies(cookieHeader) {
   const cookies = {};

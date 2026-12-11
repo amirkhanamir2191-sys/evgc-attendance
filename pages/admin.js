@@ -4,10 +4,12 @@ const BATCHES = ['all','Batch 1','Batch 2','Batch 3','Batch 4','Batch 5'];
 const batchDateMap = {
   1: {'Batch 1':['15th September 2026','2026-09-15'],'Batch 2':['16th September 2026','2026-09-16'],'Batch 3':['17th September 2026','2026-09-17'],'Batch 4':['18th September 2026','2026-09-18'],'Batch 5':['19th September 2026','2026-09-19']},
   2: {'Batch 1':['12th October 2026','2026-10-12'],'Batch 2':['13th October 2026','2026-10-13'],'Batch 3':['14th October 2026','2026-10-14'],'Batch 4':['15th October 2026','2026-10-15'],'Batch 5':['16th October 2026','2026-10-16']},
+  4: {'Batch 1':['14th December 2026','2026-12-14'],'Batch 2':['15th December 2026','2026-12-15'],'Batch 3':['16th December 2026','2026-12-16'],'Batch 4':['17th December 2026','2026-12-17'],'Batch 5':['18th December 2026','2026-12-18']},
 };
 const cycleInfo = {
   1: { label: 'Cycle 1', dates: '15–19 Sep 2026', month: 'September 2026' },
   2: { label: 'Cycle 2', dates: '12–16 Oct 2026', month: 'October 2026' },
+  4: { label: 'Cycle 4', dates: '14–18 Dec 2026', month: 'December 2026' },
 };
 
 export default function Admin() {
@@ -21,7 +23,7 @@ export default function Admin() {
   const [attendance, setAttendance] = useState([]);
   const [participants, setParticipants] = useState([]);
   const [batch, setBatch] = useState('all');
-  const [cycle, setCycle] = useState(2);
+  const [cycle, setCycle] = useState(4);
   const [date, setDate] = useState('');
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(false);
@@ -31,7 +33,7 @@ export default function Admin() {
   const [editA, setEditA] = useState(null);
   const [editP, setEditP] = useState(null);
   const [showAddP, setShowAddP] = useState(false);
-  const [newP, setNewP] = useState({evgc_id:'',name:'',district:'',zone:'',post_type:'',school_id:'',school_name:'',batch:'Batch 1',scheduled_date:'12th October 2026',date_iso:'2026-10-12'});
+  const [newP, setNewP] = useState({evgc_id:'',name:'',district:'',zone:'',post_type:'',school_id:'',school_name:'',batch:'Batch 1',scheduled_date:'14th December 2026',date_iso:'2026-12-14'});
 
   // Check auth status on load
   useEffect(() => {
@@ -217,7 +219,7 @@ export default function Admin() {
         <h1 style={{fontSize:22, margin:'0 0 6px', color:'#1e293b', fontWeight:800}}>EVGC Attendance</h1>
         <p style={{fontSize:14, color:'#64748b', margin:'0 0 36px'}}>Select a training cycle to continue</p>
         <div style={{display:'flex', flexDirection:'column', gap:16}}>
-          {[1, 2].map(c => (
+          {[1, 2, 4].map(c => (
             <button key={c} onClick={() => { setCycleSelected(c); setCycle(c); }} style={{
               padding:'20px 24px', borderRadius:14, border:'2px solid #e2e8f0',
               background:c===1?'#eff6ff':'#f0fdf4', cursor:'pointer', textAlign:'left',

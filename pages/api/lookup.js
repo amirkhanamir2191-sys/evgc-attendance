@@ -1,6 +1,6 @@
 import { supabase } from '../../lib/supabase';
 
-const CURRENT_CYCLE = 2;
+const CURRENT_CYCLE = 4;
 
 export default async function handler(req, res) {
     if (req.method !== 'GET') return res.status(405).json({ success: false, message: 'Method not allowed' });

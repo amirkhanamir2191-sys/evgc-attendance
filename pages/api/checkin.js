@@ -3,7 +3,7 @@ import { supabase, supabaseAdmin } from '../../lib/supabase';
 const OFFICE_LAT = 28.6683203;
 const OFFICE_LON = 77.2238452;
 const RADIUS_METERS = 200;
-const CURRENT_CYCLE = 2;
+const CURRENT_CYCLE = 4;
 
 function getDistanceMeters(lat1, lon1, lat2, lon2) {
   const R = 6371000;
