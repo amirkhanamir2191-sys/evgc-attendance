@@ -4,7 +4,7 @@ const BATCHES = ['all','Batch 1','Batch 2','Batch 3','Batch 4','Batch 5'];
 const batchDateMap = {
   1: {'Batch 1':['15th September 2026','2026-09-15'],'Batch 2':['16th September 2026','2026-09-16'],'Batch 3':['17th September 2026','2026-09-17'],'Batch 4':['18th September 2026','2026-09-18'],'Batch 5':['19th September 2026','2026-09-19']},
   2: {'Batch 1':['12th October 2026','2026-10-12'],'Batch 2':['13th October 2026','2026-10-13'],'Batch 3':['14th October 2026','2026-10-14'],'Batch 4':['15th October 2026','2026-10-15'],'Batch 5':['16th October 2026','2026-10-16']},
-  4: {'Batch 1':['14th December 2026','2026-12-14'],'Batch 2':['15th December 2026','2026-12-15'],'Batch 3':['16th December 2026','2026-12-16'],'Batch 4':['17th December 2026','2026-12-17'],'Batch 5':['18th December 2026','2026-12-18']},
+  4: {'Batch 1':['21st December 2026','2026-12-21'],'Batch 2':['15th December 2026','2026-12-15'],'Batch 3':['16th December 2026','2026-12-16'],'Batch 4':['17th December 2026','2026-12-17'],'Batch 5':['18th December 2026','2026-12-18']},
 };
 const cycleInfo = {
   1: { label: 'Cycle 1', dates: '15–19 Sep 2026', month: 'September 2026' },
@@ -33,7 +33,7 @@ export default function Admin() {
   const [editA, setEditA] = useState(null);
   const [editP, setEditP] = useState(null);
   const [showAddP, setShowAddP] = useState(false);
-  const [newP, setNewP] = useState({evgc_id:'',name:'',district:'',zone:'',post_type:'',school_id:'',school_name:'',batch:'Batch 1',scheduled_date:'14th December 2026',date_iso:'2026-12-14'});
+  const [newP, setNewP] = useState({evgc_id:'',name:'',district:'',zone:'',post_type:'',school_id:'',school_name:'',batch:'Batch 1',scheduled_date:'21st December 2026',date_iso:'2026-12-21'});
 
   // Check auth status on load
   useEffect(() => {
