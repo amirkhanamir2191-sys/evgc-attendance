@@ -16,8 +16,8 @@ const API="https://xcocwwpzscjmglqvavnd.supabase.co/functions/v1/census-api";
 const c=document.getElementById('c');let S={};
 const post=async o=>{try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(o)});return await r.json()}catch(e){return{success:false,message:'Network error. Check your connection.'}}};
 const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
-function head(i){return `<h1>Census of India 2027</h1><div class="sub">${esc(i.type||'Training Attendance')}<br>${esc(i.center||'')}${i.batch?' · Batch '+esc(i.batch):''}</div>`}
-async function entry(msg){const i=S.info||(S.info=await post({op:'info'}));
+function head(i){return `<h1>Census of India 2027</h1><div class="sub">${esc(i.type||'Training Attendance')}${i.center?'<br>'+esc(i.center):''}${i.batch?' · Batch '+esc(i.batch):''}</div>`}
+async function entry(msg){const i={};
 c.innerHTML=head(i)+`<label>Registered mobile number</label><input id="m" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile" value="${esc(S.mobile||'')}"><button id="b">Continue</button>${msg?`<div class="err">${esc(msg)}</div>`:''}`;
 document.getElementById('b').onclick=lookup;document.getElementById('m').onkeydown=e=>{if(e.key==='Enter')lookup()}}
 async function lookup(){const m=document.getElementById('m').value.replace(/\D/g,'').slice(-10);S.mobile=m;const b=document.getElementById('b');b.disabled=true;b.textContent='Checking...';
