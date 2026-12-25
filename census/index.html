@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Census Training Attendance</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f5f7;color:#111827}
+.w{max-width:440px;margin:0 auto;padding:20px 16px}.card{background:#fff;border-radius:14px;box-shadow:0 1px 6px #0001;padding:22px}
+h1{font-size:19px;margin:0 0 4px}.sub{color:#6b7280;font-size:13px;margin-bottom:16px;line-height:1.5}
+label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}input{width:100%;padding:13px;border:1px solid #d1d5db;border-radius:10px;font-size:16px}
+button{width:100%;margin-top:16px;padding:14px;border:0;border-radius:10px;background:#2563eb;color:#fff;font-size:16px;font-weight:600}button:disabled{opacity:.6}
+button.g{background:#e5e7eb;color:#111827}.err{background:#fef2f2;color:#b91c1c;padding:12px;border-radius:10px;font-size:14px;margin-top:14px}
+.ok{background:#ecfdf5;color:#047857;padding:14px;border-radius:10px;font-size:15px;margin-top:14px;font-weight:600}
+.row{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:8px 0;border-bottom:1px solid #f1f5f9}.row span:first-child{color:#6b7280}.row span:last-child{text-align:right}
+.tag{display:inline-block;background:#dbeafe;color:#1d4ed8;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600}
+</style></head><body><div class="w"><div class="card" id="c"></div></div>
+<script>
+const API="https://xcocwwpzscjmglqvavnd.supabase.co/functions/v1/census-api";
+const c=document.getElementById('c');let S={};
+const post=async o=>{try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(o)});return await r.json()}catch(e){return{success:false,message:'Network error. Check your connection.'}}};
+const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+function head(i){return `<h1>Census of India 2027</h1><div class="sub">${esc(i.type||'Training Attendance')}<br>${esc(i.center||'')}${i.batch?' · Batch '+esc(i.batch):''}</div>`}
+async function entry(msg){const i=S.info||(S.info=await post({op:'info'}));
+c.innerHTML=head(i)+`<label>Registered mobile number</label><input id="m" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile" value="${esc(S.mobile||'')}"><button id="b">Continue</button>${msg?`<div class="err">${esc(msg)}</div>`:''}`;
+document.getElementById('b').onclick=lookup;document.getElementById('m').onkeydown=e=>{if(e.key==='Enter')lookup()}}
+async function lookup(){const m=document.getElementById('m').value.replace(/\D/g,'').slice(-10);S.mobile=m;const b=document.getElementById('b');b.disabled=true;b.textContent='Checking...';
+const r=await post({op:'lookup',mobile:m});if(!r.success)return entry(r.message);S.r=r;
+if(r.nextAction==='complete')return done({...r,message:'You have already checked in and out today.',action:'complete'});verify()}
+function details(r){return `<div class="row"><span>Name</span><span>${esc(r.name)}</span></div><div class="row"><span>Designation</span><span>${esc(r.designation)}</span></div><div class="row"><span>Office</span><span>${esc(r.office)}</span></div><div class="row"><span>Training day</span><span>${esc(r.day)}</span></div>`}
+function verify(msg){const r=S.r,co=r.nextAction==='checkout';
+c.innerHTML=head(r)+`<span class="tag">${esc(r.day)}</span>`+details(r)+(co?`<div class="row"><span>Checked in at</span><span>${esc(r.checkinTime)}</span></div>`:`<label>Confirm your registered email (${esc(r.emailMasked)})</label><input id="e" type="email" autocomplete="email" placeholder="Enter full email">`)+`<button id="b">${co?'Check Out':'Check In'}</button><button class="g" id="x">Not me / Back</button>${msg?`<div class="err">${esc(msg)}</div>`:''}`;
+document.getElementById('x').onclick=()=>entry();document.getElementById('b').onclick=go}
+function go(){const b=document.getElementById('b');const e=(document.getElementById('e')||{}).value||'';b.disabled=true;b.textContent='Getting location...';
+const send=async(lat,lon)=>{b.textContent='Submitting...';const r=await post({op:'checkin',mobile:S.mobile,email:e,lat,lon});if(!r.success)return verify(r.message);done(r)};
+if(!navigator.geolocation)return send(null,null);
+navigator.geolocation.getCurrentPosition(p=>send(p.coords.latitude,p.coords.longitude),()=>send(null,null),{enableHighAccuracy:true,timeout:15000,maximumAge:0})}
+function done(r){const t=r.action==='checkout'?'Checked out':r.action==='checkin'?'Checked in':'Already complete';
+c.innerHTML=head(r)+`<div class="ok">✓ ${esc(r.message)}</div>`+details(r)+(r.checkinTime?`<div class="row"><span>Check-in</span><span>${esc(r.checkinTime)}</span></div>`:'')+(r.checkoutTime?`<div class="row"><span>Check-out</span><span>${esc(r.checkoutTime)}</span></div>`:'')+`<div class="sub" style="margin-top:12px">${r.action==='checkin'?'Remember to scan again and check out when the day ends.':''}</div><button class="g" id="x">Done</button>`;
+document.getElementById('x').onclick=()=>{S.mobile='';entry()}}
+entry();
+</script></body></html>
