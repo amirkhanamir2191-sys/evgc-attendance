@@ -13,10 +13,11 @@ button{padding:9px 14px;border:0;border-radius:8px;background:#2563eb;color:#fff
 .modal{position:fixed;inset:0;background:#0007;display:flex;align-items:center;justify-content:center;padding:16px}.modal .card{max-width:480px;width:100%;margin:0}
 </style></head><body><div class="w" id="app"></div>
 <script>
+const KEY='e6891d44b10d6899b1cbb9cd034ed7ad';
 const API="https://xcocwwpzscjmglqvavnd.supabase.co/functions/v1/census-api";
 let T=localStorage.getItem('ctok')||'',TR=null,tab='att',DATE='',ATT=null,PS=[];
 const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
-const post=async o=>{try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...o,token:T})});const j=await r.json();if(r.status===401&&o.op!=='login'){T='';localStorage.removeItem('ctok');login();return{success:false}}return j}catch(e){return{success:false,message:'Network error'}}};
+const post=async o=>{try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...o,token:T,key:KEY})});const j=await r.json();if(r.status===401&&o.op!=='login'){T='';localStorage.removeItem('ctok');login();return{success:false}}return j}catch(e){return{success:false,message:'Network error'}}};
 const A=document.getElementById('app');
 function login(m){A.innerHTML=`<div class="card" style="max-width:360px;margin:60px auto"><h1>Census Training Admin</h1><p style="color:#6b7280">Sign in with the attendance admin login.</p><div class="grid" style="grid-template-columns:1fr"><input id="u" placeholder="Username" autocomplete="username"><input id="p" type="password" placeholder="Password" autocomplete="current-password"><button id="b">Sign in</button></div>${m?`<p style="color:#b91c1c">${esc(m)}</p>`:''}</div>`;
 document.getElementById('b').onclick=async()=>{const r=await post({op:'login',username:u.value,password:p.value});if(r.success){T=r.token;localStorage.setItem('ctok',T);boot()}else login(r.message||'Login failed')};p.onkeydown=e=>{if(e.key==='Enter')b.click()}}
@@ -47,5 +48,5 @@ body.innerHTML=`<div class="card"><h2>Training settings</h2><div class="grid"><d
 <div class="bar" style="margin-top:14px"><button onclick="saveS()">Save settings</button><span id="sm" style="color:#047857"></span></div></div>`}
 function addD(){const v=nd.value;if(!v)return;const s=document.createElement('span');s.className='st complete';s.style.cursor='pointer';s.dataset.d=v;s.textContent=v.split('-').reverse().join('-')+' ✕';s.onclick=()=>s.remove();ds.appendChild(s)}
 async function saveS(){const dates=[...ds.querySelectorAll('[data-d]')].map(x=>x.dataset.d).sort();const r=await post({op:'saveTraining',type:ty.value,center:ce.value,batch:ba.value,dates,lat:la.value,lon:lo.value,radius:ra.value,geofence:gf.checked,deviceLimit:dl.checked});sm.textContent=r.success?'Saved ✓':(r.message||'Error');if(r.success){const t=await post({op:'training'});TR=t.training}}
-T?boot():login();
+boot();
 </script></body></html>
